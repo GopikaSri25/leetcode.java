@@ -1,0 +1,64 @@
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Node head = null;
+        Node temp = null;
+
+        while (sc.hasNextInt()) {
+
+            int value = sc.nextInt();
+
+            Node newNode = new Node(value);
+
+            if (head == null) {
+                head = newNode;
+                temp = newNode;
+            } else {
+                temp.next = newNode;
+                temp = newNode;
+            }
+        }
+
+        Node i = head;
+
+        while (i != null) {
+
+            Node j = head;
+
+            while (j.next != null) {
+
+                if (j.data > j.next.data) {
+
+                    int t = j.data;
+                    j.data = j.next.data;
+                    j.next.data = t;
+                }
+
+                j = j.next;
+            }
+
+            i = i.next;
+        }
+
+        temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+}
