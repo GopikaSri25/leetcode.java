@@ -1,0 +1,21 @@
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String a = sc.nextLine();
+        String b = sc.nextLine();
+
+        if (a.compareTo(b) < 0) {
+            System.out.println(a);
+        }
+        else if (a.compareTo(b) > 0) {
+            System.out.println(b);
+        }
+        else {
+            System.out.println("Both are equal");
+        }
+    }
+}
